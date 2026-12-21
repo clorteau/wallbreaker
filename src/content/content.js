@@ -8,6 +8,9 @@
   if (window.__wallbreaker) return;
   window.__wallbreaker = true;
 
+  // Firefox and Safari expose `browser` (promise-based); Chrome exposes `chrome`.
+  const api = globalThis.browser ?? globalThis.chrome;
+
   const DEFAULTS = { enabled: true, unlockCopy: false, disabledSites: [] };
   const ATTR = "data-wallbreaker";
   const ATTR_HIDDEN_SEL = `[${ATTR}^="hidden"]`;
@@ -440,7 +443,7 @@
     unlockScroll();
 
     if (hiddenCount !== before) {
-      chrome.runtime.sendMessage({ type: "removed-count", count: hiddenCount }).catch(() => {});
+      api.runtime.sendMessage({ type: "removed-count", count: hiddenCount }).catch(() => {});
     }
   }
 
@@ -487,7 +490,7 @@
     for (const ms of [1500, 4000, 8000]) setTimeout(full, ms);
   }
 
-  chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (msg?.type === "stats") {
       sendResponse({ count: hiddenCount, active: !!observer });
     } else if (msg?.type === "clear-storage") {
@@ -497,7 +500,7 @@
     }
   });
 
-  chrome.storage.local.get(DEFAULTS).then((s) => {
+  api.storage.local.get(DEFAULTS).then((s) => {
     settings = { ...DEFAULTS, ...s };
     if (!settings.enabled || siteDisabled(settings.disabledSites)) return;
     start();

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Build Wallbreaker for Chrome and Firefox.
+"""Build Wallbreaker for Chrome, Firefox and Safari.
 
-Writes dist/chrome/ and dist/firefox/ (unpacked, ready to load) and a zip of
-each. The two builds differ only in their manifest's background section and
+Writes dist/chrome/, dist/firefox/ and dist/safari/ (unpacked) and a zip of
+each. The builds differ only in their manifest's background section and
 Firefox's add-on id.
 
-    python3 build.py           build both
-    python3 build.py --sign    build both, then have Mozilla sign the Firefox
-                               build as an unlisted add-on (self-distributed)
+    python3 build.py           build all three
+    python3 build.py --sign    also have Mozilla sign the Firefox build as an
+                               unlisted add-on (self-distributed)
+    python3 build.py --xcode   also wrap the Safari build in an Xcode project
+                               (macOS with Xcode only) in safari-xcode/
 
 Signing reads AMO API credentials from the environment, never from this repo:
     AMO_JWT_ISSUER   the "JWT issuer" from addons.mozilla.org → Manage API Keys
@@ -28,12 +30,18 @@ SKIP = {"manifest.base.json", "icon.svg"}
 
 # Permanent: Mozilla ties this id to your account on the first signed upload.
 GECKO_ID = "clem@lorteau.fr"
+# The Safari app's bundle identifier (reverse-DNS of a domain you control).
+SAFARI_BUNDLE_ID = "fr.lorteau.wallbreaker"
+TARGETS = ("chrome", "firefox", "safari")
 
 
 def manifest_for(target: str) -> dict:
     m = json.loads((SRC / "manifest.base.json").read_text())
     if target == "chrome":
         m["background"] = {"service_worker": "background.js"}
+    elif target == "safari":
+        # Safari's MV3 background must be non-persistent.
+        m["background"] = {"scripts": ["background.js"], "persistent": False}
     else:
         m["background"] = {"scripts": ["background.js"]}
         m["browser_specific_settings"] = {
@@ -100,9 +108,27 @@ def sign_firefox() -> Path:
     return final
 
 
+def xcode_project() -> Path:
+    """Wrap dist/safari in a macOS + iOS Xcode project with Apple's converter."""
+    if sys.platform != "darwin" or not shutil.which("xcrun"):
+        sys.exit("--xcode needs macOS with Xcode installed.")
+    out = ROOT / "safari-xcode"
+    subprocess.run(
+        ["xcrun", "safari-web-extension-converter", str(DIST / "safari"),
+         "--project-location", str(out),
+         "--app-name", "Wallbreaker",
+         "--bundle-identifier", SAFARI_BUNDLE_ID,
+         "--swift", "--copy-resources", "--no-open", "--force"],
+        check=True,
+    )
+    return out
+
+
 if __name__ == "__main__":
     DIST.mkdir(exist_ok=True)
-    for t in ("chrome", "firefox"):
+    for t in TARGETS:
         print(f"{t:8} -> {build(t).relative_to(ROOT)}")
     if "--sign" in sys.argv[1:]:
         print(f"signed   -> {sign_firefox().relative_to(ROOT)}")
+    if "--xcode" in sys.argv[1:]:
+        print(f"xcode    -> {xcode_project().relative_to(ROOT)}")

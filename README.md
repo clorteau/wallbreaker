@@ -1,6 +1,6 @@
 # Wallbreaker
 
-A Manifest V3 browser extension for Chrome and Firefox that removes client-side paywalls.
+A Manifest V3 browser extension for Chrome, Firefox and Safari that removes client-side paywalls.
 
 ![Before and after: a subscribe pop-up, scroll lock, fade-out and blur are removed, and the rest of the article is restored from the page's data](screenshots/comparison.png)
 
@@ -40,12 +40,49 @@ Each signed upload needs a higher `version` in `src/manifest.base.json`.
 
 ## Install
 
-**Chrome / Edge / Brave**: open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked*, and choose `dist/chrome`.
+Wallbreaker isn't in the Chrome Web Store or on addons.mozilla.org. Download it from the [Releases page](https://github.com/clorteau/wallbreaker/releases).
 
-**Firefox** (128+):
-- To try it: open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on…*, and choose `dist/firefox/manifest.json`. It is removed when Firefox restarts.
-- To install it permanently: sign the zip through addons.mozilla.org (it can be unlisted), or use Firefox Developer Edition or Nightly with `xpinstall.signatures.required` set to `false`.
-- If the popup says "Grant access", click it. Firefox lets you withhold website access from MV3 extensions.
+### Firefox and LibreWolf (128+)
+
+1. Download `wallbreaker-firefox-<version>-signed.xpi` from the latest release.
+2. Firefox shows an install prompt when you open the file. If it doesn't, open `about:addons`, click the gear icon, choose **Install Add-on From File…**, and select the `.xpi`.
+3. If the popup says **Grant access**, click it. Firefox lets you withhold website access from extensions, and Wallbreaker can't work without it.
+
+Mozilla signs this file, so it installs like any other add-on and stays installed. No `about:config` changes are needed.
+
+### Chrome, Edge, Brave and other Chromium browsers
+
+Chrome only installs extensions permanently from its store, so you load Wallbreaker as an unpacked extension:
+
+1. Download `wallbreaker-chrome-<version>.zip` from the latest release and unzip it into a folder you'll keep. Chrome loads the extension from that folder, so don't delete it.
+2. Open `chrome://extensions` (in Edge, `edge://extensions`) and turn on **Developer mode**.
+3. Click **Load unpacked** and select the unzipped folder.
+
+It stays installed across restarts. Chrome may show a notice about developer-mode extensions. There are no automatic updates: to update, unzip the new version over the same folder and click the reload icon on Wallbreaker's card.
+
+### Safari (macOS, and iOS/iPadOS)
+
+Safari extensions ship inside a Mac app, which you build with Xcode on a Mac:
+
+1. Run `python3 build.py --xcode`. This runs Apple's `safari-web-extension-converter` and creates an Xcode project in `safari-xcode/`, with macOS and iOS apps.
+2. Open the project in Xcode, choose the **Wallbreaker (macOS)** scheme, and click **Run**. Xcode builds the app and opens it once.
+3. If you haven't signed the app with an Apple Developer account, Safari only loads unsigned extensions in developer mode:
+   1. In Safari, open **Settings → Advanced** and turn on **Show features for web developers**.
+   2. Open **Develop → Developer Settings…** and turn on **Allow unsigned extensions**. Safari turns this off each time it quits.
+4. In **Safari → Settings → Extensions**, enable Wallbreaker and set its website access to **Always Allow on Every Website**.
+
+To use it on iPhone or iPad, run the iOS scheme on your device, then enable it under **Settings → Apps → Safari → Extensions**.
+
+To share the Safari version with others, you need an Apple Developer Program membership ($99 a year). With it, you can sign and notarize the Mac app to distribute it yourself, or submit it to the App Store, which reviews it like any other app. Without it, each person has to build the project themselves as described above.
+
+### From source
+
+1. Build with `python3 build.py` (see [Build](#build)).
+2. Chrome: use **Load unpacked** with `dist/chrome`. Safari: see above.
+3. Firefox, to try it: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and choose `dist/firefox/manifest.json`. It's removed when Firefox restarts.
+4. Firefox, to keep it installed, either:
+   - sign it with `python3 build.py --sign`, or
+   - use Firefox Developer Edition, Nightly or LibreWolf with `xpinstall.signatures.required` set to `false` in `about:config`, then install `dist/wallbreaker-firefox-<version>.zip` with **Install Add-on From File…**. Regular Firefox ignores this setting.
 
 ## Screenshots
 
