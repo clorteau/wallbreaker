@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Wallbreaker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon32.png" alt="" width="20" height="20">
+    <h1>Wallbreaker</h1>
+  </header>
+
+  <section id="site-row">
+    <div id="site" class="site">—</div>
+    <div id="count" class="count"></div>
+  </section>
+
+  <div id="perm" class="perm" hidden>
+    <p>Wallbreaker needs access to websites to work.</p>
+    <button id="grant" class="primary">Grant access</button>
+  </div>
+
+  <label class="row">
+    <span>Enabled everywhere</span>
+    <input type="checkbox" id="enabled" role="switch">
+  </label>
+  <label class="row">
+    <span>Enabled on this site</span>
+    <input type="checkbox" id="site-enabled" role="switch">
+  </label>
+  <label class="row">
+    <span>Block paywall scripts</span>
+    <input type="checkbox" id="block-scripts" role="switch">
+  </label>
+  <label class="row">
+    <span>Allow copy &amp; right-click</span>
+    <input type="checkbox" id="unlock-copy" role="switch">
+  </label>
+
+  <button id="clear" class="primary">Clear site data &amp; reload</button>
+  <p class="hint">Resets cookies and storage for this site, which resets metered "free article" counters.</p>
+  <p id="status" class="status" role="status"></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

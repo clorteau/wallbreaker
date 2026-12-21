@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="26" fill="#b3261e"/>
+  <g fill="#ffffff">
+    <!-- row 1 -->
+    <rect x="16" y="22" width="44" height="18" rx="3"/>
+    <rect x="66" y="22" width="46" height="18" rx="3"/>
+    <!-- row 2: broken through in the middle -->
+    <rect x="16" y="46" width="20" height="18" rx="3"/>
+    <rect x="92" y="46" width="20" height="18" rx="3"/>
+    <!-- row 3 -->
+    <rect x="16" y="70" width="24" height="18" rx="3"/>
+    <rect x="88" y="70" width="24" height="18" rx="3"/>
+    <!-- row 4 -->
+    <rect x="16" y="94" width="44" height="14" rx="3"/>
+    <rect x="66" y="94" width="46" height="14" rx="3"/>
+  </g>
+  <!-- tumbling brick -->
+  <rect x="50" y="56" width="28" height="16" rx="3" fill="#ffd8d4" transform="rotate(-22 64 64)"/>
+</svg>

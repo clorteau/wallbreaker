@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tide-powered lights come to Pell Harbor – The Larkspur Gazette</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A fictional publication and article, made to exercise Wallbreaker:
+     subscribe modal + backdrop, scroll lock, max-height truncation with a fade,
+     blurred paragraphs, and paragraphs that exist only in embedded JSON. -->
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "DejaVu Serif", Georgia, serif; color: #1d1d1b; background: #faf8f3; }
+  body.modal-open { overflow: hidden; }
+  .masthead { border-bottom: 3px double #1d1d1b; background: #fff; }
+  .masthead .inner { max-width: 1040px; margin: 0 auto; padding: 18px 24px 10px; display: flex; align-items: baseline; justify-content: space-between; }
+  .logo { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }
+  .logo span { color: #2c6e63; }
+  .meta-top { font-family: "Noto Sans", sans-serif; font-size: 13px; color: #6a675f; }
+  nav { max-width: 1040px; margin: 0 auto; padding: 8px 24px 12px; font-family: "Noto Sans", sans-serif; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; display: flex; gap: 22px; color: #3c3a35; }
+  main { max-width: 720px; margin: 0 auto; padding: 36px 24px 80px; }
+  .kicker { font-family: "Noto Sans", sans-serif; color: #2c6e63; font-weight: 700; text-transform: uppercase; font-size: 12.5px; letter-spacing: .1em; }
+  h1 { font-size: 40px; line-height: 1.12; margin: 8px 0 12px; }
+  .dek { font-size: 20px; color: #4a4741; margin: 0 0 18px; line-height: 1.4; }
+  .byline { font-family: "Noto Sans", sans-serif; font-size: 13px; color: #6a675f; padding-bottom: 18px; border-bottom: 1px solid #ddd8cc; margin-bottom: 26px; }
+  .art { height: 260px; border-radius: 4px; margin-bottom: 26px;
+         background: linear-gradient(180deg, #24435a 0%, #3e6f86 45%, #d9b26f 46%, #e9c98d 52%, #2f5566 53%, #1b3443 100%); position: relative; overflow: hidden; }
+  .art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 38%; height: 4px;
+                background: repeating-linear-gradient(90deg, #ffe7a3 0 6px, transparent 6px 46px); filter: blur(1px); }
+  .caption { font-family: "Noto Sans", sans-serif; font-size: 12.5px; color: #6a675f; margin: -18px 0 26px; }
+  .article-body { position: relative; max-height: 430px; overflow: hidden; }
+  .article-body p { font-size: 18.5px; line-height: 1.65; margin: 0 0 1.1em; }
+  .paywall-locked { filter: blur(6px); user-select: none; }
+  .article-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 200px;
+                  background: linear-gradient(rgba(250,248,243,0), #faf8f3 85%); }
+
+  .paywall-backdrop { position: fixed; inset: 0; background: rgba(20, 22, 20, .55); z-index: 900; }
+  .paywall-modal { position: fixed; inset: 0; z-index: 901; display: flex; align-items: center; justify-content: center; }
+  .paywall-modal .box { width: 460px; background: #fff; border-radius: 8px; padding: 34px 36px 28px; text-align: center;
+                        font-family: "Noto Sans", sans-serif; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  .paywall-modal h2 { font-family: "DejaVu Serif", serif; font-size: 25px; margin: 0 0 10px; }
+  .paywall-modal p { color: #4a4741; font-size: 15px; line-height: 1.5; margin: 0 0 20px; }
+  .paywall-modal .cta { display: block; background: #2c6e63; color: #fff; font-weight: 700; padding: 13px; border-radius: 5px; text-decoration: none; }
+  .paywall-modal .login { margin-top: 14px; font-size: 13.5px; color: #6a675f; }
+</style>
+</head>
+<body class="modal-open">
+  <header class="masthead">
+    <div class="inner">
+      <div class="logo">The Larkspur <span>Gazette</span></div>
+      <div class="meta-top">Thursday, October 8 · Pell Harbor edition</div>
+    </div>
+    <nav><span>Local</span><span>Coast</span><span>Business</span><span>Science</span><span>Opinion</span><span>Arts</span></nav>
+  </header>
+
+  <main>
+    <article>
+      <div class="kicker">Coast · Energy</div>
+      <h1>Tide-powered lights come to Pell Harbor’s old fish pier</h1>
+      <p class="dek">A volunteer crew spent two winters building turbines from salvaged boat parts. Now the pier glows every night, and the town wants more.</p>
+      <div class="byline">By Imogen Varga · Photographs by Teodor Lisk</div>
+      <div class="art" role="img" aria-label="Illustration: harbor at dusk"></div>
+      <p class="caption">The north pier at dusk, lit by power from four small turbines anchored beneath it.</p>
+
+      <div class="article-body">
+        <p>For forty years the north pier at Pell Harbor went dark at sundown. The fish plant closed, the floodlights were unplugged, and the planks became a place people hurried across. This autumn the lights are back, and none of the electricity comes from the grid.</p>
+        <p>It comes from the water. Four turbines, each no wider than a rowboat, sit on the harbor floor where the tide squeezes through the gap between the pier and the breakwater. Twice a day the current speeds up, the blades turn, and a bank of batteries in an old ice shed fills up.</p>
+        <p>“We used what the harbor already had,” said Rosalind Ebbe, a retired marine mechanic who led the volunteer crew. “Outboard propellers nobody wanted, alternators from scrapped trawlers, cable from a ferry refit. The tide does the rest.”</p>
+        <div class="paywall-locked">
+          <p>The crew met on Saturday mornings for two winters, testing blade shapes in a flooded dry dock and losing, by Ebbe’s count, eleven prototypes to storms. The version that survived is deliberately crude: wide, slow blades that fish can pass and that seaweed slides off.</p>
+          <p>On a typical day the turbines produce enough to run the pier’s sixty lamps from dusk until two in the morning, with a little left over to charge the harbormaster’s electric skiff. On spring tides, when the current is strongest, the batteries are full by midnight.</p>
+        </div>
+        <div class="article-fade"></div>
+      </div>
+    </article>
+  </main>
+
+  <div class="paywall-backdrop"></div>
+  <div class="paywall-modal" role="dialog" aria-modal="true">
+    <div class="box">
+      <h2>You’ve reached your free article limit</h2>
+      <p>Subscribe to the Larkspur Gazette for unlimited access to local reporting from the coast.</p>
+      <a class="cta" href="#">Subscribe for $1 a week</a>
+      <div class="login">Already a subscriber? <u>Log in</u></div>
+    </div>
+  </div>
+
+  <!-- The full article ships as page data, as many Next.js sites do. -->
+  <script id="__NEXT_DATA__" type="application/json">
+  {"props":{"pageProps":{"article":{"id":"pell-pier-lights","hasMeter":true,"body":[
+    {"__typename":"Paragraph","html":"For forty years the north pier at Pell Harbor went dark at sundown. The fish plant closed, the floodlights were unplugged, and the planks became a place people hurried across. This autumn the lights are back, and none of the electricity comes from the grid."},
+    {"__typename":"Paragraph","html":"It comes from the water. Four turbines, each no wider than a rowboat, sit on the harbor floor where the tide squeezes through the gap between the pier and the breakwater. Twice a day the current speeds up, the blades turn, and a bank of batteries in an old ice shed fills up."},
+    {"__typename":"Paragraph","html":"“We used what the harbor already had,” said Rosalind Ebbe, a retired marine mechanic who led the volunteer crew. “Outboard propellers nobody wanted, alternators from scrapped trawlers, cable from a ferry refit. The tide does the rest.”"},
+    {"__typename":"Paragraph","html":"The crew met on Saturday mornings for two winters, testing blade shapes in a flooded dry dock and losing, by Ebbe’s count, eleven prototypes to storms. The version that survived is deliberately crude: wide, slow blades that fish can pass and that seaweed slides off."},
+    {"__typename":"Paragraph","html":"On a typical day the turbines produce enough to run the pier’s sixty lamps from dusk until two in the morning, with a little left over to charge the harbormaster’s electric skiff. On spring tides, when the current is strongest, the batteries are full by midnight."},
+    {"__typename":"RelatedLink","html":"Read more: How Larkspur County’s ferries went electric"},
+    {"__typename":"Paragraph","html":"The town council has asked the crew to <em>write down everything</em>. A short manual, drawn by a student at the harbor school, now hangs in the ice shed, and two neighboring villages have sent people to copy the design."},
+    {"__typename":"Paragraph","html":"Not everyone is convinced. The harbor’s insurer wants an engineer’s report before winter, and a few fishermen worry about lines snagging on the moorings. Ebbe says the crew has already moved one turbine to keep a channel clear."},
+    {"__typename":"Paragraph","html":"On a cold evening last week, a dozen people walked the length of the lit pier and back. “It’s a small thing,” Ebbe said, watching them. “But the harbor used to feel finished. Now it feels like somebody lives here again.”"}
+  ]}}}}
+  </script>
+</body>
+</html>

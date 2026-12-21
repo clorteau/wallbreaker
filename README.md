@@ -1,0 +1,77 @@
+# Wallbreaker
+
+A Manifest V3 browser extension for Chrome and Firefox that removes client-side paywalls.
+
+![Before and after: a subscribe pop-up, scroll lock, fade-out and blur are removed, and the rest of the article is restored from the page's data](screenshots/comparison.png)
+
+*Demo page: an invented publication and article (`demo/index.html`).*
+
+## What it does
+
+- **Hides paywall overlays and backdrops**: fixed or sticky boxes that cover the page and ask you to subscribe or sign in, plus known widgets (Piano/Tinypass, Poool, Pelcro, Zephr…).
+- **Unlocks scrolling**: undoes `overflow: hidden`, `position: fixed` body locks and "modal-open" classes.
+- **Reveals the article**: removes blur, masks, fade-out gradients and `max-height` truncation, and shows paragraphs that were hidden with CSS.
+- **Restores articles from embedded data**: when a page ships the full article as JSON (Next.js `__NEXT_DATA__`, urql/Apollo caches, JSON-LD) but draws only the first paragraphs, it appends the rest after the last visible paragraph. It matches that paragraph in the data first, so it doesn't append the wrong text. Restored paragraphs keep only safe inline tags (links, italics, bold). Nothing is fetched from elsewhere.
+- **Blocks paywall scripts**: a declarativeNetRequest ruleset (`src/rules/paywall-scripts.json`) stops common paywall vendors' scripts from loading.
+- **Clears site data**: one click removes the site's cookies, localStorage and sessionStorage and reloads the page. This resets metered "N free articles" counters.
+- **Allows copy and right-click** (off by default): turns off sites' copy and right-click blocking.
+- Can be turned off for a single site or everywhere. The toolbar badge shows how many elements it fixed on the page.
+
+## Limits
+
+It only works on content the browser already received. "Hard" paywalls, where the server sends only a teaser until you log in, cannot be bypassed this way. Blocking scripts can occasionally break a site; turn Wallbreaker off for that site from the popup.
+
+## Build
+
+```sh
+python3 build.py
+```
+
+This produces `dist/chrome/`, `dist/firefox/`, and a zip of each. The only difference is the manifest: Chrome gets a `service_worker` background, and Firefox gets `background.scripts` and an add-on id. Change `GECKO_ID` in `build.py` before publishing to AMO.
+
+## Install
+
+**Chrome / Edge / Brave**: open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked*, and choose `dist/chrome`.
+
+**Firefox** (128+):
+- To try it: open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on…*, and choose `dist/firefox/manifest.json`. It is removed when Firefox restarts.
+- To install it permanently: sign the zip through addons.mozilla.org (it can be unlisted), or use Firefox Developer Edition or Nightly with `xpinstall.signatures.required` set to `false`.
+- If the popup says "Grant access", click it. Firefox lets you withhold website access from MV3 extensions.
+
+## Screenshots
+
+`demo/index.html` is an invented news page that uses the paywall tricks Wallbreaker handles. To regenerate the screenshots in `screenshots/`:
+
+```sh
+python3 build.py
+python3 demo/screenshot.py            # uses firefox-developer-edition by default
+python3 demo/screenshot.py librewolf  # or name another Firefox-based browser
+```
+
+It starts a local server, runs a headless browser with a throwaway profile, installs the extension temporarily, and needs ImageMagick for `comparison.png`. The demo page is also a quick regression test: the script prints what Wallbreaker changed.
+
+## Layout
+
+```
+src/
+  manifest.base.json     shared manifest (build.py adds the background section)
+  background.js          settings → DNR rules, cookie clearing, badge
+  content/content.js     overlay / scroll / truncation fixes
+  popup/                 toolbar popup
+  rules/                 static script-blocking ruleset
+  icons/                 icon.svg source + PNGs
+demo/                    invented test page + screenshot script
+screenshots/             generated before/after images
+build.py
+```
+
+## Tuning
+
+- Paywall wording is matched by `PAYWALL_RE` and element names by `NAME_RE` / `STRICT_NAME_RE`, at the top of `content.js`.
+- Elements hidden before first paint go in `EARLY_CSS`.
+- Script domains to block go in `src/rules/paywall-scripts.json` (each rule needs a unique `id`).
+- Every element it touches carries a `data-wallbreaker="hidden:…"` or `"revealed:…"` attribute, so you can see what it did in DevTools.
+
+## License
+
+[MIT](LICENSE)

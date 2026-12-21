@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Wallbreaker",
+  "version": "1.1.1",
+  "description": "Removes client-side paywall overlays, scroll locks, blur and truncation, and blocks common paywall scripts.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Wallbreaker",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "permissions": ["storage", "cookies", "declarativeNetRequest", "tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "paywall_scripts", "enabled": true, "path": "rules/paywall-scripts.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content/content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
