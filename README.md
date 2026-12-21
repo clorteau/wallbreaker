@@ -27,7 +27,16 @@ It only works on content the browser already received. "Hard" paywalls, where th
 python3 build.py
 ```
 
-This produces `dist/chrome/`, `dist/firefox/`, and a zip of each. The only difference is the manifest: Chrome gets a `service_worker` background, and Firefox gets `background.scripts` and an add-on id. Change `GECKO_ID` in `build.py` before publishing to AMO.
+This produces `dist/chrome/`, `dist/firefox/`, and a zip of each. The only difference is the manifest: Chrome gets a `service_worker` background, and Firefox gets `background.scripts` and an add-on id. The Firefox add-on ID is `GECKO_ID` in `build.py`.
+
+To have Mozilla sign the Firefox build for self-distribution (unlisted on AMO), set your AMO API credentials and add `--sign`:
+
+```sh
+export AMO_JWT_ISSUER='user:…'  AMO_JWT_SECRET='…'   # addons.mozilla.org → Tools → Manage API Keys
+python3 build.py --sign   # → dist/wallbreaker-firefox-<version>-signed.xpi
+```
+
+Each signed upload needs a higher `version` in `src/manifest.base.json`.
 
 ## Install
 
