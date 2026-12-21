@@ -42,10 +42,7 @@ Each signed upload needs a higher `version` in `src/manifest.base.json`.
 
 **Chrome / Edge / Brave**: open `chrome://extensions`, turn on *Developer mode*, click *Load unpacked*, and choose `dist/chrome`.
 
-**Firefox** (128+):
-- To try it: open `about:debugging#/runtime/this-firefox`, click *Load Temporary Add-on…*, and choose `dist/firefox/manifest.json`. It is removed when Firefox restarts.
-- To install it permanently: sign the zip through addons.mozilla.org (it can be unlisted), or use Firefox Developer Edition or Nightly with `xpinstall.signatures.required` set to `false`.
-- If the popup says "Grant access", click it. Firefox lets you withhold website access from MV3 extensions.
+**Firefox** (128+): install .xpi from "install add-on from file"
 
 ## Screenshots
 
