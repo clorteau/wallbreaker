@@ -83,9 +83,6 @@ To share the Safari version with others, you need an Apple Developer Program mem
 4. Firefox, to keep it installed, either:
    - sign it with `python3 build.py --sign`, or
    - use Firefox Developer Edition, Nightly or LibreWolf with `xpinstall.signatures.required` set to `false` in `about:config`, then install `dist/wallbreaker-firefox-<version>.zip` with **Install Add-on From File…**. Regular Firefox ignores this setting.
-=======
-**Firefox** (128+): install .xpi from "install add-on from file"
->>>>>>> 11b0b8af4fdf59b7387051c04047e70de4eeefbf
 
 ## Screenshots
 
