@@ -78,9 +78,10 @@ To share the Safari version with others, you need an Apple Developer Program mem
 ### From source
 
 1. Build with `python3 build.py` (see [Build](#build)).
-2. Chrome: use **Load unpacked** with `dist/chrome`. Safari: see above.
-3. Firefox, to try it: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and choose `dist/firefox/manifest.json`. It's removed when Firefox restarts.
-4. Firefox, to keep it installed, either:
+2. Chrome: use **Load unpacked** with `dist/chrome`.
+3. Safari: see above.
+4. Firefox, to try it: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…**, and choose `dist/firefox/manifest.json`. It's removed when Firefox restarts.
+5. Firefox, to keep it installed, either:
    - sign it with `python3 build.py --sign`, or
    - use Firefox Developer Edition, Nightly or LibreWolf with `xpinstall.signatures.required` set to `false` in `about:config`, then install `dist/wallbreaker-firefox-<version>.zip` with **Install Add-on From File…**. Regular Firefox ignores this setting.
 
