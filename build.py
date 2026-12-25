@@ -8,6 +8,9 @@ Firefox's add-on id.
     python3 build.py           build all three
     python3 build.py --sign    also have Mozilla sign the Firefox build as an
                                unlisted add-on (self-distributed)
+    python3 build.py --submit  also submit the Firefox build to addons.mozilla.org
+                               as a public (listed) add-on, with the listing in
+                               store/amo-metadata.json
     python3 build.py --xcode   also wrap the Safari build in an Xcode project
                                (macOS with Xcode only) in safari-xcode/
 
@@ -69,8 +72,13 @@ def build(target: str) -> Path:
     return archive
 
 
-def sign_firefox() -> Path:
-    """Submit dist/firefox to AMO for unlisted signing; return the signed .xpi."""
+def sign_firefox(listed: bool = False) -> Path | None:
+    """Submit dist/firefox to AMO.
+
+    Unlisted: waits for automatic signing and returns the signed .xpi.
+    Listed: submits for public review with store/amo-metadata.json and returns
+    without waiting, since a human review can take days.
+    """
     issuer = os.environ.get("AMO_JWT_ISSUER")
     secret = os.environ.get("AMO_JWT_SECRET")
     if not issuer or not secret:
@@ -87,19 +95,25 @@ def sign_firefox() -> Path:
     # web-ext reads the credentials from these variables, which keeps them out
     # of the process list.
     env = {**os.environ, "WEB_EXT_API_KEY": issuer, "WEB_EXT_API_SECRET": secret}
-    print(f"signing {GECKO_ID} {version} (unlisted); this usually takes a few minutes…")
-    result = subprocess.run(
-        ["npx", "--yes", "web-ext", "sign",
-         "--source-dir", str(DIST / "firefox"),
-         "--artifacts-dir", str(signed_dir),
-         "--channel", "unlisted",
-         "--timeout", "900000"],
-        env=env,
-    )
+    channel = "listed" if listed else "unlisted"
+    cmd = ["npx", "--yes", "web-ext", "sign",
+           "--source-dir", str(DIST / "firefox"),
+           "--artifacts-dir", str(signed_dir),
+           "--channel", channel,
+           "--timeout", "900000"]
+    if listed:
+        cmd += ["--amo-metadata", str(ROOT / "store" / "amo-metadata.json"),
+                "--approval-timeout", "0"]
+        print(f"submitting {GECKO_ID} {version} to addons.mozilla.org (listed)…")
+    else:
+        print(f"signing {GECKO_ID} {version} (unlisted); this usually takes a few minutes…")
+    result = subprocess.run(cmd, env=env)
     if result.returncode != 0:
         sys.exit("Signing failed (see web-ext output above). If AMO says the version "
                  "already exists, raise \"version\" in src/manifest.base.json.")
 
+    if listed:
+        return None
     new = sorted(set(signed_dir.glob("*.xpi")) - before, key=lambda p: p.stat().st_mtime)
     if not new:
         sys.exit(f"web-ext finished but no new .xpi appeared in {signed_dir}.")
@@ -130,5 +144,8 @@ if __name__ == "__main__":
         print(f"{t:8} -> {build(t).relative_to(ROOT)}")
     if "--sign" in sys.argv[1:]:
         print(f"signed   -> {sign_firefox().relative_to(ROOT)}")
+    if "--submit" in sys.argv[1:]:
+        sign_firefox(listed=True)
+        print("submitted: track the review at https://addons.mozilla.org/developers/addons")
     if "--xcode" in sys.argv[1:]:
         print(f"xcode    -> {xcode_project().relative_to(ROOT)}")

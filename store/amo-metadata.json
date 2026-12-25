@@ -1,0 +1,16 @@
+{
+  "name": { "en-US": "Wallbreaker" },
+  "summary": {
+    "en-US": "Clears paywall pop-ups, scroll locks, blur and truncation, and restores article text already in the page. Runs only in your browser and collects no data."
+  },
+  "description": {
+    "en-US": "Wallbreaker removes client-side paywalls: the pop-ups, scroll locks, blur, fade-outs and height limits that hide text your browser has already received.\n\n<b>What it does</b>\n<ul><li>Hides subscribe and sign-in pop-ups and their backdrops, and unlocks scrolling.</li><li>Removes blur, masks, fade-outs and height truncation from articles.</li><li>Restores article text that the page ships as embedded data but doesn't draw.</li><li>Blocks scripts from common paywall vendors.</li><li>Clears a site's cookies and storage on request, which resets metered free-article counters.</li><li>Can be turned off per site from the toolbar popup.</li></ul>\n\n<b>What it doesn't do</b>\nIt can't recover text the site never sent. Hard paywalls, where the server sends only a teaser, stay closed.\n\n<b>Privacy</b>\nEverything runs locally in your browser. No account, no analytics, no servers: Wallbreaker collects nothing.\n\nOpen source (MIT): https://github.com/clorteau/wallbreaker"
+  },
+  "categories": ["privacy-security"],
+  "homepage": { "en-US": "https://github.com/clorteau/wallbreaker" },
+  "support_url": { "en-US": "https://github.com/clorteau/wallbreaker/issues" },
+  "version": {
+    "license": "MIT",
+    "approval_notes": "The source is not minified or bundled; the uploaded files are the source (built by build.py, which only copies files and writes manifest.json).\n\nTo test: serve demo/ from https://github.com/clorteau/wallbreaker (python3 -m http.server -d demo) and open http://localhost:8000. That page is an invented publication with a subscribe pop-up, scroll lock, fade-out, blur and article text only in embedded JSON; with the extension enabled, all are removed and the full article is shown.\n\nThe extension makes no network requests of its own and collects no data. The cookies permission is used only when the user clicks 'Clear site data & reload' in the popup."
+  }
+}
