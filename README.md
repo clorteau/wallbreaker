@@ -73,7 +73,7 @@ Safari extensions ship inside a Mac app, which you build with Xcode on a Mac:
 
 To use it on iPhone or iPad, run the iOS scheme on your device, then enable it under **Settings → Apps → Safari → Extensions**.
 
-To share the Safari version with others, you need an Apple Developer Program membership ($99 a year). With it, you can sign and notarize the Mac app to distribute it yourself, or submit it to the App Store, which reviews it like any other app. Without it, each person has to build the project themselves as described above.
+To share the Safari version with others, you need an Apple Developer Program membership ($99 a year). With it, you can sign and notarize the Mac app to distribute it yourself, or submit it to the App Store, which reviews it like any other app. Without it, each person has to build the project themselves as described above. I'm an independent benevolent developer, I'm not doing that.
 
 ### From source
 
